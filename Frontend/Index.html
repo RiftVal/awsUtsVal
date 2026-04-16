@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Jadwal Pengangkutan Sampah</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e0f2e9 0%, #c8e6df 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* container utama */
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* header / judul */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1e5a3a, #2c7a4b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero h1 i {
+      background: none;
+      color: #2c7a4b;
+      font-size: 2.2rem;
+    }
+
+    .hero p {
+      color: #2d5a42;
+      margin-top: 8px;
+      font-weight: 500;
+      font-size: 1rem;
+      background: rgba(255,255,240,0.7);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* layout dua kolom (responsive) */
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    /* card form */
+    .form-card {
+      flex: 1.2;
+      min-width: 280px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 32, 16, 0.2);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(80, 120, 80, 0.2);
+    }
+
+    /* card jadwal */
+    .schedule-card {
+      flex: 1.8;
+      min-width: 320px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 32, 16, 0.2);
+      border: 1px solid rgba(80, 120, 80, 0.2);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 5px solid #2e7d5e;
+      padding-left: 1rem;
+      color: #1f3e2f;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e4a32;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .input-group label i {
+      width: 22px;
+      color: #2e7d5e;
+    }
+
+    input, select, .file-label {
+      padding: 12px 16px;
+      border-radius: 1.2rem;
+      border: 1px solid #cbdcd0;
+      background: #ffffff;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #2e7d5e;
+      box-shadow: 0 0 0 3px rgba(46, 125, 94, 0.2);
+    }
+
+    /* custom file input */
+    .file-wrapper {
+      position: relative;
+    }
+    .file-label {
+      display: inline-block;
+      width: 100%;
+      background: #f4fbf7;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 500;
+      color: #2e7d5e;
+      border: 1px dashed #7fae94;
+      transition: 0.2s;
+    }
+    .file-label i {
+      margin-right: 8px;
+    }
+    .file-label:hover {
+      background: #e2f0ea;
+      border-color: #2e7d5e;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    #file-name {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: #527a66;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    button {
+      background: #1f6e4a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 0.8rem;
+      box-shadow: 0 6px 14px rgba(31, 110, 74, 0.3);
+    }
+
+    button:hover {
+      background: #0f5539;
+      transform: translateY(-2px);
+    }
+
+    /* tabel jadwal */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddebe4;
+    }
+
+    th {
+      background-color: #eaf6f0;
+      font-weight: 700;
+      color: #1b4d36;
+    }
+
+    tr:hover td {
+      background-color: #f6fef9;
+    }
+
+    .status-badge {
+      background: #e1f5e8;
+      color: #166e48;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      color: #b1624b;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 5px 8px;
+      border-radius: 30px;
+      transition: 0.2s;
+      width: auto;
+      box-shadow: none;
+      margin: 0;
+    }
+
+    .btn-delete:hover {
+      background: #ffe2da;
+      color: #bc3f1e;
+      transform: scale(1.05);
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: #6c8b7a;
+      padding: 2rem;
+    }
+
+    .preview-img {
+      margin-top: 12px;
+      background: #eef5f1;
+      border-radius: 1rem;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: #2b5e44;
+      flex-wrap: wrap;
+    }
+
+    .preview-img i {
+      font-size: 1.2rem;
+    }
+
+    .preview-img span {
+      word-break: break-all;
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #386a53;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 1rem;
+      }
+      .form-card, .schedule-card {
+        padding: 1.4rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>
+      <i class="fas fa-dumpster"></i> 
+      Jadwal Pengangkutan
+    </h1>
+    <p><i class="fas fa-recycle"></i> </p>
+  </div>
+
+  <div class="dashboard">
+    <!-- FORM INPUT: minimal 3 input + file foto -->
+    <div class="form-card">
+      <h2><i class="fas fa-pen-alt"></i> Tambah Pengangkutan</h2>
+      <form id="wasteForm">
+        <!-- Input 1: Nama Wilayah / Perumahan -->
+        <div class="input-group">
+          <label><i class="fas fa-location-dot"></i> Nama Wilayah / RT</label>
+          <input type="text" id="wilayah" placeholder="Contoh: Perumahan Asri Blok A / RT 05" required>
+        </div>
+        <!-- Input 2: Jenis Sampah (select) -->
+        <div class="input-group">
+          <label><i class="fas fa-trash-alt"></i> Jenis Sampah</label>
+          <select id="jenisSampah" required>
+            <option value="" disabled selected>-- Pilih jenis --</option>
+            <option value="Rumah Tangga">🏠 Rumah Tangga (Organik + Anorganik)</option>
+            <option value="Residu">📦 Residu / B3 Rumah Tangga</option>
+            <option value="Daun & Ranting">🍃 Daun & Ranting</option>
+            <option value="Daur Ulang">♻️ Daur Ulang (Plastik, Kertas)</option>
+          </select>
+        </div>
+        <!-- Input 3: Tanggal Pengangkutan (date) -->
+        <div class="input-group">
+          <label><i class="fas fa-calendar-alt"></i> Tanggal Angkut</label>
+          <input type="date" id="tanggal" required>
+        </div>
+        <!-- Input File / Foto: bukti atau dokumentasi -->
+        <div class="input-group">
+          <label><i class="fas fa-camera"></i> Foto / Bukti Dukung</label>
+          <div class="file-wrapper">
+            <label for="fotoBukti" class="file-label">
+              <i class="fas fa-cloud-upload-alt"></i> Unggah gambar (JPG/PNG)
+            </label>
+            <input type="file" id="fotoBukti" accept="image/jpeg, image/png, image/jpg">
+            <div id="file-name"></div>
+          </div>
+          <!-- preview foto kecil -->
+          <div id="previewContainer" class="preview-img" style="display: none;">
+            <i class="fas fa-image"></i> <span id="previewText"></span>
+            <i class="fas fa-check-circle" style="color:#2e7d5e;"></i>
+          </div>
+        </div>
+
+        <button type="submit" id="btnSubmit">
+          <i class="fas fa-plus-circle"></i> Tambah ke Jadwal
+        </button>
+      </form>
+      <div style="margin-top: 12px; font-size: 12px; text-align: center; color:#5b826b;">
+        <i class="fas fa-info-circle"></i> Data tersimpan secara lokal
+      </div>
+    </div>
+
+    <!-- DAFTAR JADWAL (tabel) -->
+    <div class="schedule-card">
+      <h2><i class="fas fa-calendar-week"></i> Jadwal Pengangkutan</h2>
+      <div class="table-wrapper">
+        <table id="scheduleTable">
+          <thead>
+            <tr>
+              <th>Wilayah</th>
+              <th>Jenis Sampah</th>
+              <th>Tanggal Angkut</th>
+              <th>Foto</th>
+              <th style="width: 50px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr class="empty-row">
+              <td colspan="5">Belum ada jadwal. Silakan tambah pengangkutan ➕</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+        <button id="clearAllBtn" style="background: #b0c7bb; color:#2c5a43; width: auto; padding: 8px 20px; box-shadow: none;">
+          <i class="fas fa-trash-alt"></i> Hapus Semua
+        </button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <i class="fas fa-leaf"></i> Jadwal peduli lingkungan | Data disimpan di perangkat Anda
+  </footer>
+</div>
+
+<script>
+const API = "http://localhost:3000/api/schedule";
+
+const wilayahInput = document.getElementById('wilayah');
+const jenisSampahSelect = document.getElementById('jenisSampah');
+const tanggalInput = document.getElementById('tanggal');
+const fotoFile = document.getElementById('fotoBukti');
+const tableBody = document.getElementById('tableBody');
+const wasteForm = document.getElementById('wasteForm');
+
+// LOAD DATA
+async function loadData() {
+  const res = await fetch(API);
+  const data = await res.json();
+
+  if (data.length === 0) {
+    tableBody.innerHTML = `<tr><td colspan="5">Belum ada data</td></tr>`;
+    return;
+  }
+
+  let html = '';
+
+  data.forEach(item => {
+    html += `
+      <tr>
+        <td>${item.wilayah}</td>
+        <td>${item.jenis}</td>
+        <td>${item.tanggal}</td>
+        <td>
+          ${item.foto_url ? `<img src="${item.foto_url}" width="60">` : 'Tidak ada'}
+        </td>
+        <td>
+          <button onclick="deleteSchedule(${item.id})">Hapus</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  tableBody.innerHTML = html;
+}
+
+// ADD DATA
+async function addSchedule(e) {
+  e.preventDefault();
+
+  const formData = new FormData();
+  formData.append("wilayah", wilayahInput.value);
+  formData.append("jenis", jenisSampahSelect.value);
+  formData.append("tanggal", tanggalInput.value);
+
+  if (fotoFile.files[0]) {
+    formData.append("foto", fotoFile.files[0]);
+  }
+
+  await fetch(API, {
+    method: "POST",
+    body: formData
+  });
+
+  wasteForm.reset();
+  loadData();
+}
+
+// DELETE
+async function deleteSchedule(id) {
+  await fetch(API + "/" + id, { method: "DELETE" });
+  loadData();
+}
+
+wasteForm.addEventListener("submit", addSchedule);
+loadData();
+</script>
+</body>
+</html>
